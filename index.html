@@ -663,7 +663,7 @@ async function importExcelFile(ev){
     const street=(normalizeText(row[colStreetType])+' '+normalizeText(row[colStreet])).trim() || normalizeText(row[colStreet]);
     const address=street.replace(/\s+/g,' ').trim();
     const adU=address.toUpperCase();
-    if(blacklist.some(b=>adU.includes(b))) continue;
+    if(!allowed.has(district) && blacklist.some(b=>adU.includes(b))) continue;
     const area=toNum(row[colArea]);
     const value=toNum(row[colValue]);
     if(!area||!value||area<=5) continue;

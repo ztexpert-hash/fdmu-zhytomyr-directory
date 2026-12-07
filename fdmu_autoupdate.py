@@ -173,8 +173,9 @@ def extract(rows, label):
         if not typ:
             continue
         street = (col(x, "Вулиця") or "").strip().replace("\xa0", " ")
-        if any(b in street.upper() for b in BAD_ADDRESS_TOKENS):
-            continue
+        # Місто визначається за населеним пунктом (district нижче). Фільтр за назвою
+        # вулиці не застосовуємо: він відсікав житомирські вулиці, названі на честь
+        # інших міст (Чуднівська, Старочуднівська, Велика/Мала Бердичівська тощо).
         y = re.search(r"(19|20)\d{2}", col(x, "Рік введення") or "")
         year = int(y.group()) if y else None
         dist = district(col(x, "Населений пункт"), street, typ, year)
@@ -478,6 +479,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--rescan", action="store_true",
+                    help="перечитати всі архіви (догрузити записи, пропущені раніше; дублікати відсікаються ключем)")
     a = ap.parse_args()
 
     d = json.loads(CALC.read_text(encoding="utf-8"))
@@ -489,7 +492,7 @@ def main():
     links = page_zip_links()
     print(f"На сторінці ФДМУ знайдено ZIP-посилань: {len(links)}")
 
-    todo = [u for u in links if Path(u.split("?")[0]).name not in done]
+    todo = [u for u in links if a.rescan or Path(u.split("?")[0]).name not in done]
     print(f"Нових архівів: {len(todo)}")
     if a.dry_run:
         for u in todo[:20]:
