@@ -5,11 +5,6 @@ on:
     # щопонеділка о 06:00 UTC (09:00 за Києвом)
     - cron: '0 6 * * 1'
   workflow_dispatch:        # ручний запуск кнопкою
-    inputs:
-      rescan:
-        description: 'Перечитати всі архіви ФДМУ (догрузити пропущені записи)'
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -25,7 +20,7 @@ jobs:
           python-version: '3.12'
 
       - name: Оновити базу
-        run: python3 fdmu_autoupdate.py ${{ github.event.inputs.rescan == 'true' && '--rescan' || '' }}
+        run: python3 fdmu_autoupdate.py
 
       - name: Аудит узгодженості даних (FAIL = коміт заборонено)
         run: python3 tools/audit_data.py
