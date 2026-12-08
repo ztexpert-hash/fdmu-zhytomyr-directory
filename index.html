@@ -1436,10 +1436,13 @@ function renderList(){
   const t=TARGET||target();
   const q=document.getElementById('search').value.trim().toUpperCase();
   const list=document.getElementById('list');
-  // РЕЖИМ ПРЯМОГО ПОШУКУ ПО АДРЕСІ: працює без площі й кімнатності
-  if(!t.area){
-    const sf=searchFilterState();
-    const hasExtra=sf.areaMin!==null||sf.areaMax!==null||sf.dateFrom||sf.dateTo;
+  // РЕЖИМ ПРЯМОГО ПОШУКУ ПО АДРЕСІ: працює без площі й кімнатності.
+  // v11.4: пошук незалежний від параметрів об'єкта — якщо введено адресу/площу/дати пошуку, шукаємо по всій базі навіть при заданій площі вгорі; вибірку аналогів (CAND) не чіпаємо.
+  const _sfD=searchFilterState();
+  const _hasExtraD=_sfD.areaMin!==null||_sfD.areaMax!==null||_sfD.dateFrom||_sfD.dateTo;
+  if(!t.area || q || _hasExtraD){
+    const sf=_sfD;
+    const hasExtra=_hasExtraD;
     if(!q && !hasExtra){ showGeneralStatsOnly(); setQualityBlock([],0); setSearchCount(null); return; }
     let base=searchSourceRecords(sf.scope).filter(r=>searchObjectTypeOk(r,sf.type) && datePeriodOk(r,{datePeriod:(sf.scope==='archive'||sf.dateFrom||sf.dateTo)?'all':sf.scope}) && searchExtraOk(r,sf));
     if(sf.district!=='all') base=base.filter(r=>districtMatch(r,sf.district));
@@ -1451,8 +1454,7 @@ function renderList(){
     });
     rows=rows.map((r,i)=>({...r,_id:'addr-'+i+'-'+(r['ад_норм']||r['ад'])+'-'+r['пл']+'-'+r['в']+'-'+recordDate(r)}));
     rows.sort((a,b)=>{const d=(parseDateValue(recordDate(b))||0)-(parseDateValue(recordDate(a))||0); return d;});
-    CAND=rows; 
-    document.getElementById('st-shown').textContent=rows.length;
+    if(!t.area){ CAND=rows; document.getElementById('st-shown').textContent=rows.length; }
     setSearchCount(rows.length, q);
     if(!rows.length){list.innerHTML='<div class="empty">'+(q?'За адресою «'+safe(q)+'» оцінок не знайдено':'За заданими датами/площею оцінок не знайдено')+' (у межах обраного типу, району, періоду, площі та дат).</div>'; return;}
     const _medS=medianPpm(rows);
