@@ -6,7 +6,7 @@
 Що робить:
 1. Заходить на сторінку ФДМУ, знаходить посилання на тижневі ZIP-архіви.
 2. Пропускає ті, що вже є у processed_files.json.
-3. Качає нові, дістає Obekty_Zhytlovoi_neruxomosti*.csv.
+3. Качає нові, дістає Obekty_Zhytlovoi_neruxomosti*.csv або *.xlsx (з 04.12.2026).
 4. Доливає записи міста Житомир у calc_data.json (з дедуплікацією).
 5. Перераховує аналітику, оновлює archive_calc_data.json, README.txt,
    processed_files.json, fdmu_schema_columns.json.
@@ -140,15 +140,52 @@ def page_zip_links():
     return out
 
 
-def csv_from_zip(raw):
+def rows_from_zip(raw):
+    """Рядки житлового файлу з архіву ФДМУ: CSV (до 03.12.2026) або XLSX (з 04.12.2026).
+    None — якщо житлового файлу в архіві немає."""
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         cand = [n for n in z.namelist()
                 if TARGET_PREFIX in Path(n).name.lower()
-                and Path(n).suffix.lower() in (".csv", ".txt")]
+                and Path(n).suffix.lower() in (".csv", ".txt", ".xlsx")]
         if not cand:
             return None
         cand.sort(key=lambda n: z.getinfo(n).file_size, reverse=True)
-        return z.read(cand[0])
+        name = cand[0]
+        if Path(name).suffix.lower() == ".xlsx":
+            return parse_xlsx(z.read(name))
+        return parse_csv(z.read(name))
+
+
+def parse_xlsx(raw):
+    # XLSX ФДМУ: рядок 1 — назва таблиці, заголовок — рядок 3, дати — Excel-дати.
+    # Значення приводяться до вигляду, як у CSV (рядки, дати дд.мм.рррр).
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    ws = wb.worksheets[0]
+    head, out = None, []
+
+    def cell(v):
+        if v is None:
+            return ""
+        if isinstance(v, (datetime.datetime, datetime.date)):
+            return v.strftime("%d.%m.%Y")
+        if isinstance(v, float) and v.is_integer():
+            return str(int(v))
+        return str(v)
+
+    for r in ws.iter_rows(values_only=True):
+        vals = [cell(v) for v in r]
+        if head is None:
+            if any("статус звіту" in v.lower() for v in vals):
+                head = [v.strip() for v in vals]
+            continue
+        if not any(vals):
+            continue
+        out.append({h: (vals[i] if i < len(vals) else "") for i, h in enumerate(head) if h})
+    wb.close()
+    if head is None:
+        raise RuntimeError("XLSX: не знайдено рядок заголовка («Статус звіту»)")
+    return out
 
 
 def parse_csv(raw):
@@ -165,7 +202,10 @@ def parse_csv(raw):
 def extract(rows, label):
     out = []
     for x in rows:
-        if "ЖИТОМИР" not in (col(x, "Регіон") or "").upper():
+        # У XLSX-форматі (з 04.12.2026) колонки «Регіон» немає —
+        # місто визначає district() за населеним пунктом.
+        if any("регіон" in (k or "").lower() for k in x) \
+                and "ЖИТОМИР" not in (col(x, "Регіон") or "").upper():
             continue
         if (col(x, "Статус звіту") or "").strip().lower() not in STATUS_KEEP:
             continue
@@ -505,18 +545,17 @@ def main():
         todo = todo[:a.limit]
 
     seen = {key(r) for r in d["records"]}
-    total_new, cols = 0, None
+    total_new, cols, unknown = 0, None, []
     for u in todo:
         name = Path(u.split("?")[0]).name
         print(f"→ {name}")
         try:
             raw = fetch(u, timeout=300)
-            cbytes = csv_from_zip(raw)
-            if not cbytes:
-                print("   немає Obekty_Zhytlovoi_neruxomosti — пропуск")
-                proc.setdefault("processed", []).append(name)
+            rows = rows_from_zip(raw)
+            if rows is None:
+                print("   ! немає Obekty_Zhytlovoi_neruxomosti (.csv/.xlsx) — формат архіву невідомий")
+                unknown.append(name)
                 continue
-            rows = parse_csv(cbytes)
             if rows and cols is None:
                 cols = list(rows[0].keys())
             got = extract(rows, name)
@@ -533,6 +572,12 @@ def main():
             print(f"   ПОМИЛКА: {e}")
             continue
         proc.setdefault("processed", []).append(name)
+
+    if unknown:
+        # червоний запуск замість тихого «Success»: ФДМУ змінили формат архіву
+        print(f"! ПОМИЛКА: не розпізнано архівів: {len(unknown)} — {', '.join(unknown)}")
+        print("  Файли не змінено. Потрібна правка rows_from_zip().")
+        return 1
 
     if total_new == 0:
         print("Нових записів немає — файли не змінено.")
