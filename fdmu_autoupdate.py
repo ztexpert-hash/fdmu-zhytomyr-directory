@@ -86,7 +86,8 @@ def district(np_, street, typ, year):
     st = (street or "").upper()
     if "БОГУНСЬК" in t:
         return "Богунський"
-    if "КОРОЛЬОВСЬК" in t or "КОРОЛЕВ" in t:
+    # лише район Житомира; не село Королево (інша область) — у XLSX-форматі немає «Регіону»
+    if "КОРОЛЬОВСЬК" in t or "КОРОЛЕВСЬК" in t:
         return "Корольовський"
     if "ОЛІЇВ" in t:
         if any(b in st for b in OLIIVKA_BAD):
