@@ -1,16 +1,16 @@
 {
- "generated": "09.12.2026 11:38",
- "date": "2026-12-09",
+ "generated": "25.12.2026 10:33",
+ "date": "2026-12-25",
  "source": "активні оголошення про продаж, м. Житомир",
- "total": 1742,
- "used": 1275,
- "excluded": 467,
+ "total": 1684,
+ "used": 1222,
+ "excluded": 462,
  "no_floors_data": 0,
- "no_rooms_data": 57,
+ "no_rooms_data": 60,
  "min_n": 30,
  "city": {
-  "median_usd": 1167,
-  "median_uah": 52531
+  "median_usd": 1172,
+  "median_uah": 53043
  },
  "rooms_axis": [
   "1",
@@ -27,150 +27,150 @@
   {
    "rooms": "1",
    "floors": "до 5",
-   "n": 94,
-   "median_usd": 1291,
-   "median_uah": 58129,
+   "n": 95,
+   "median_usd": 1296,
+   "median_uah": 58625,
    "low_n": false
   },
   {
    "rooms": "1",
    "floors": "6-9",
-   "n": 106,
-   "median_usd": 1314,
-   "median_uah": 59179,
+   "n": 81,
+   "median_usd": 1307,
+   "median_uah": 59094,
    "low_n": false
   },
   {
    "rooms": "1",
    "floors": "10+",
-   "n": 269,
-   "median_usd": 1210,
-   "median_uah": 54482,
+   "n": 262,
+   "median_usd": 1213,
+   "median_uah": 54850,
    "low_n": false
   },
   {
    "rooms": "2",
    "floors": "до 5",
-   "n": 187,
-   "median_usd": 1178,
-   "median_uah": 53045,
+   "n": 174,
+   "median_usd": 1187,
+   "median_uah": 53725,
    "low_n": false
   },
   {
    "rooms": "2",
    "floors": "6-9",
-   "n": 60,
-   "median_usd": 1176,
-   "median_uah": 52949,
+   "n": 58,
+   "median_usd": 1172,
+   "median_uah": 53010,
    "low_n": false
   },
   {
    "rooms": "2",
    "floors": "10+",
    "n": 218,
-   "median_usd": 1131,
-   "median_uah": 50950,
+   "median_usd": 1125,
+   "median_uah": 50856,
    "low_n": false
   },
   {
    "rooms": "3",
    "floors": "до 5",
-   "n": 83,
-   "median_usd": 1083,
-   "median_uah": 48744,
+   "n": 75,
+   "median_usd": 1113,
+   "median_uah": 50331,
    "low_n": false
   },
   {
    "rooms": "3",
    "floors": "6-9",
-   "n": 66,
-   "median_usd": 1074,
-   "median_uah": 48369,
+   "n": 64,
+   "median_usd": 1099,
+   "median_uah": 49772,
    "low_n": false
   },
   {
    "rooms": "3",
    "floors": "10+",
-   "n": 78,
-   "median_usd": 1032,
-   "median_uah": 46470,
+   "n": 77,
+   "median_usd": 1037,
+   "median_uah": 46879,
    "low_n": false
   },
   {
    "rooms": "4+",
    "floors": "до 5",
-   "n": 17,
-   "median_usd": 1092,
-   "median_uah": 49167,
-   "low_n": true
-  },
-  {
-   "rooms": "4+",
-   "floors": "6-9",
    "n": 19,
-   "median_usd": 1049,
-   "median_uah": 47212,
+   "median_usd": 1042,
+   "median_uah": 47126,
+   "low_n": true
+  },
+  {
+   "rooms": "4+",
+   "floors": "6-9",
+   "n": 20,
+   "median_usd": 963,
+   "median_uah": 43572,
    "low_n": true
   },
   {
    "rooms": "4+",
    "floors": "10+",
-   "n": 21,
-   "median_usd": 903,
-   "median_uah": 40663,
+   "n": 19,
+   "median_usd": 924,
+   "median_uah": 41792,
    "low_n": true
   }
  ],
  "by_rooms": [
   {
    "name": "1",
-   "n": 469,
-   "median_usd": 1246,
-   "median_uah": 56120,
+   "n": 438,
+   "median_usd": 1241,
+   "median_uah": 56204,
    "low_n": false
   },
   {
    "name": "2",
-   "n": 465,
-   "median_usd": 1159,
-   "median_uah": 52190,
+   "n": 450,
+   "median_usd": 1166,
+   "median_uah": 52726,
    "low_n": false
   },
   {
    "name": "3",
-   "n": 227,
-   "median_usd": 1051,
-   "median_uah": 47306,
+   "n": 216,
+   "median_usd": 1066,
+   "median_uah": 48194,
    "low_n": false
   },
   {
    "name": "4+",
-   "n": 57,
-   "median_usd": 932,
-   "median_uah": 41957,
+   "n": 58,
+   "median_usd": 949,
+   "median_uah": 42976,
    "low_n": false
   }
  ],
  "by_floors": [
   {
    "name": "до 5",
-   "n": 399,
-   "median_usd": 1170,
-   "median_uah": 52681,
+   "n": 384,
+   "median_usd": 1176,
+   "median_uah": 53172,
    "low_n": false
   },
   {
    "name": "6-9",
-   "n": 274,
+   "n": 243,
    "median_usd": 1182,
-   "median_uah": 53238,
+   "median_uah": 53447,
    "low_n": false
   },
   {
    "name": "10+",
-   "n": 602,
-   "median_usd": 1146,
-   "median_uah": 51594,
+   "n": 595,
+   "median_usd": 1163,
+   "median_uah": 52598,
    "low_n": false
   }
  ],
@@ -178,266 +178,246 @@
   {
    "m": "2020-07",
    "med_usd": 1018,
-   "med_uah": 45850,
-   "n": 1,
-   "low": true
-  },
-  {
-   "m": "2020-10",
-   "med_usd": 1130,
-   "med_uah": 50900,
+   "med_uah": 46052,
    "n": 1,
    "low": true
   },
   {
    "m": "2021-06",
    "med_usd": 714,
-   "med_uah": 32162,
+   "med_uah": 32303,
    "n": 1,
    "low": true
   },
   {
    "m": "2021-07",
    "med_usd": 862,
-   "med_uah": 38835,
+   "med_uah": 39006,
    "n": 1,
    "low": true
   },
   {
    "m": "2022-02",
    "med_usd": 1905,
-   "med_uah": 85765,
+   "med_uah": 86142,
    "n": 1,
    "low": true
   },
   {
    "m": "2022-05",
    "med_usd": 1628,
-   "med_uah": 73307,
+   "med_uah": 73630,
    "n": 2,
    "low": true
   },
   {
    "m": "2022-12",
-   "med_usd": 646,
-   "med_uah": 29101,
-   "n": 8,
+   "med_usd": 657,
+   "med_uah": 29691,
+   "n": 13,
    "low": true
   },
   {
    "m": "2023-01",
-   "med_usd": 591,
-   "med_uah": 26626,
-   "n": 1,
-   "low": true
-  },
-  {
-   "m": "2023-08",
-   "med_usd": 1156,
-   "med_uah": 52031,
-   "n": 1,
-   "low": true
-  },
-  {
-   "m": "2023-10",
-   "med_usd": 1183,
-   "med_uah": 53265,
-   "n": 1,
+   "med_usd": 620,
+   "med_uah": 28028,
+   "n": 2,
    "low": true
   },
   {
    "m": "2023-12",
    "med_usd": 882,
-   "med_uah": 39729,
+   "med_uah": 39904,
    "n": 1,
    "low": true
   },
   {
    "m": "2024-02",
    "med_usd": 1154,
-   "med_uah": 51954,
+   "med_uah": 52216,
    "n": 5,
    "low": true
   },
   {
    "m": "2024-03",
    "med_usd": 777,
-   "med_uah": 34981,
+   "med_uah": 35135,
    "n": 3,
    "low": true
   },
   {
    "m": "2024-05",
-   "med_usd": 1852,
-   "med_uah": 83390,
+   "med_usd": 1838,
+   "med_uah": 83103,
    "n": 2,
    "low": true
   },
   {
-   "m": "2024-10",
-   "med_usd": 1014,
-   "med_uah": 45648,
-   "n": 4,
-   "low": true
-  },
-  {
-   "m": "2024-11",
-   "med_usd": 1106,
-   "med_uah": 49883,
+   "m": "2024-09",
+   "med_usd": 1062,
+   "med_uah": 48051,
    "n": 1,
    "low": true
   },
   {
-   "m": "2024-12",
-   "med_usd": 1105,
-   "med_uah": 49739,
+   "m": "2024-10",
+   "med_usd": 986,
+   "med_uah": 44605,
+   "n": 4,
+   "low": true
+  },
+  {
+   "m": "2025-02",
+   "med_usd": 893,
+   "med_uah": 40373,
    "n": 1,
    "low": true
   },
   {
    "m": "2025-03",
-   "med_usd": 1200,
-   "med_uah": 54029,
-   "n": 6,
+   "med_usd": 1321,
+   "med_uah": 59752,
+   "n": 4,
    "low": true
   },
   {
    "m": "2025-04",
    "med_usd": 908,
-   "med_uah": 40899,
+   "med_uah": 41079,
    "n": 5,
    "low": true
   },
   {
    "m": "2025-05",
-   "med_usd": 1146,
-   "med_uah": 51600,
-   "n": 5,
+   "med_usd": 1221,
+   "med_uah": 55226,
+   "n": 6,
    "low": true
   },
   {
    "m": "2025-06",
    "med_usd": 1203,
-   "med_uah": 54181,
+   "med_uah": 54420,
    "n": 1,
    "low": true
   },
   {
    "m": "2025-07",
    "med_usd": 1171,
-   "med_uah": 52745,
+   "med_uah": 53098,
    "n": 7,
    "low": true
   },
   {
    "m": "2025-08",
-   "med_usd": 1050,
-   "med_uah": 47320,
-   "n": 2,
+   "med_usd": 1203,
+   "med_uah": 54394,
+   "n": 1,
    "low": true
   },
   {
    "m": "2025-09",
-   "med_usd": 999,
-   "med_uah": 45000,
-   "n": 9,
-   "low": true
-  },
-  {
-   "m": "2025-10",
-   "med_usd": 1032,
-   "med_uah": 46456,
-   "n": 5,
-   "low": true
-  },
-  {
-   "m": "2025-11",
-   "med_usd": 1033,
-   "med_uah": 46565,
+   "med_usd": 998,
+   "med_uah": 45112,
    "n": 8,
    "low": true
   },
   {
+   "m": "2025-10",
+   "med_usd": 1188,
+   "med_uah": 53704,
+   "n": 3,
+   "low": true
+  },
+  {
+   "m": "2025-11",
+   "med_usd": 1051,
+   "med_uah": 47552,
+   "n": 5,
+   "low": true
+  },
+  {
    "m": "2025-12",
-   "med_usd": 1150,
-   "med_uah": 51781,
-   "n": 11,
+   "med_usd": 1179,
+   "med_uah": 53342,
+   "n": 6,
    "low": true
   },
   {
    "m": "2026-01",
-   "med_usd": 1040,
-   "med_uah": 46843,
-   "n": 13,
+   "med_usd": 1045,
+   "med_uah": 47282,
+   "n": 10,
    "low": true
   },
   {
    "m": "2026-02",
-   "med_usd": 1142,
-   "med_uah": 51431,
-   "n": 15,
+   "med_usd": 1073,
+   "med_uah": 48560,
+   "n": 14,
    "low": true
   },
   {
    "m": "2026-03",
-   "med_usd": 1112,
-   "med_uah": 50050,
-   "n": 28,
+   "med_usd": 1094,
+   "med_uah": 49520,
+   "n": 22,
    "low": true
   },
   {
    "m": "2026-04",
-   "med_usd": 1109,
-   "med_uah": 49930,
-   "n": 31
+   "med_usd": 1107,
+   "med_uah": 50053,
+   "n": 28,
+   "low": true
   },
   {
    "m": "2026-05",
    "med_usd": 1120,
-   "med_uah": 50420,
-   "n": 128
+   "med_uah": 50652,
+   "n": 125
   },
   {
    "m": "2026-06",
-   "med_usd": 1129,
-   "med_uah": 50837,
-   "n": 64
+   "med_usd": 1127,
+   "med_uah": 50946,
+   "n": 56
   },
   {
    "m": "2026-07",
-   "med_usd": 1129,
-   "med_uah": 50822,
-   "n": 94
+   "med_usd": 1124,
+   "med_uah": 50886,
+   "n": 92
   },
   {
    "m": "2026-08",
-   "med_usd": 1139,
-   "med_uah": 51280,
-   "n": 89
+   "med_usd": 1180,
+   "med_uah": 53365,
+   "n": 87
   },
   {
    "m": "2026-09",
-   "med_usd": 1167,
-   "med_uah": 52535,
-   "n": 174
+   "med_usd": 1144,
+   "med_uah": 51742,
+   "n": 165
   },
   {
    "m": "2026-10",
-   "med_usd": 1150,
-   "med_uah": 51781,
-   "n": 205
+   "med_usd": 1170,
+   "med_uah": 52923,
+   "n": 187
   },
   {
    "m": "2026-11",
-   "med_usd": 1243,
-   "med_uah": 55957,
-   "n": 272
+   "med_usd": 1238,
+   "med_uah": 56051,
+   "n": 204
   },
   {
    "m": "2026-12",
-   "med_usd": 1352,
-   "med_uah": 60880,
-   "n": 68,
+   "med_usd": 1249,
+   "med_uah": 56479,
+   "n": 148,
    "partial": true
   }
  ]
