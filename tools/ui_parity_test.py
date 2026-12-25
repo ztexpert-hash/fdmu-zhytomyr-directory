@@ -113,9 +113,11 @@ def main():
             card = pg.evaluate("""(q)=>{const i=document.getElementById('executorSearchInput'); i.value=q; renderExecutorProfile(true);
                 const box=document.getElementById('executorProfile');
                 const st=[...box.querySelectorAll('.executor-result-grid')].map(g=>[...g.querySelectorAll('.stat')].map(s=>[(s.querySelector('.l')||{}).textContent,(s.querySelector('.v')||{}).textContent]));
-                const months=[...box.querySelectorAll('.executor-months-wrap tbody tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim()));
-                const sums=[...box.querySelectorAll('.executor-details summary')].map(s=>s.textContent.trim());
-                return {st,months,sums};}""", q)
+                xwSet('year','');
+                const months=[...document.getElementById('xwMonth').options].filter(o=>o.value).map(o=>[o.value,o.textContent.match(/\\((\\d+)\\)/)[1]]);
+                const table={};
+                document.querySelectorAll('#xwBox .xw-row').forEach(tr=>{const t=tr.children[0].textContent; const k=t.slice(6)+'-'+t.slice(3,5); (table[k]=table[k]||[]).push(tr.children[5].textContent.replace(/\\D/g,''));});
+                return {st,months,table};}""", q)
             checked += 1
             tag = f"Картка {NAME.get(c, c)} ({c})"
             if not card["st"]:
@@ -132,9 +134,10 @@ def main():
             for r in rs: ey[r["дата"][6:]] += 1; em[ym(r["дата"])] += 1
             if {k: num(v_) for k, v_ in yrs.items()} != dict(ey): fails.append(f"{tag}: роки {yrs} ≠ {dict(ey)}")
             if {k: num(v_) for k, v_ in card["months"]} != dict(em): fails.append(f"{tag}: місяці розходяться")
-            ys = {s.split(" — ")[0]: num(s.split(" — ")[1]) for s in card["sums"] if re.match(r"^\d{4} — ", s)}
-            ms = {s.split(" — ")[0]: num(s.split(" — ")[1]) for s in card["sums"] if re.match(r"^\d{4}-\d{2} — ", s)}
-            if ys != dict(ey) or ms != dict(em): fails.append(f"{tag}: «Усі роботи» розходяться з перерахунком")
+            ev = defaultdict(list)
+            for r in rs: ev[ym(r["дата"])].append(int(r["в"]))
+            if {k: sorted(map(int, x)) for k, x in card["table"].items()} != {k: sorted(x) for k, x in ev.items()}:
+                fails.append(f"{tag}: таблиця оцінок розходиться з перерахунком")
         if errs: fails.append(f"JS-помилки на сторінці: {errs[:5]}")
         b.close()
     srv.shutdown()
